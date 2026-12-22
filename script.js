@@ -72,12 +72,10 @@ const money = amount => new Intl.NumberFormat("en-IN", {
   currency: "INR",
   maximumFractionDigits: 0
 }).format(amount);
-
 function renderProducts() {
   const visibleProducts = products.filter(product =>
     activeFilter === "all" || product.category === activeFilter
   );
-
   productGrid.innerHTML = visibleProducts.map(product => `
     <article class="product-card">
       <div class="product-image">
@@ -95,54 +93,41 @@ function renderProducts() {
     </article>
   `).join("");
 }
-
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(showToast.timeout);
   showToast.timeout = setTimeout(() => toast.classList.remove("show"), 2500);
 }
-
 function addToCart(id) {
   const product = products.find(item => item.id === id);
   const existing = cart.find(item => item.id === id);
-
   if (existing) {
     existing.quantity++;
   } else {
     cart.push({ ...product, quantity: 1 });
   }
-
   renderCart();
   showToast(`${product.name} added to your little bag ♡`);
 }
-
 function updateQuantity(id, change) {
   const item = cart.find(product => product.id === id);
-
   if (!item) return;
-
   item.quantity += change;
-
   if (item.quantity <= 0) {
     cart = cart.filter(product => product.id !== id);
   }
-
   renderCart();
 }
-
 function removeFromCart(id) {
   cart = cart.filter(item => item.id !== id);
   renderCart();
 }
-
 function renderCart() {
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-
   cartCount.textContent = count;
   cartTotal.textContent = money(total);
-
   if (cart.length === 0) {
     cartItems.innerHTML = `
       <div class="empty-cart">
@@ -255,11 +240,9 @@ document.querySelectorAll("[data-collection]").forEach(card => {
     document.querySelectorAll(".filter").forEach(filter =>
       filter.classList.toggle("active", filter.dataset.filter === activeFilter)
     );
-
     renderProducts();
   });
 });
-
 document.getElementById("cartToggle").addEventListener("click", openCart);
 document.getElementById("cartClose").addEventListener("click", closeCart);
 document.getElementById("continueShopping").addEventListener("click", closeCart);
@@ -269,21 +252,17 @@ document.getElementById("checkoutButton").addEventListener("click", checkout);
 document.getElementById("menuToggle").addEventListener("click", () => {
   document.getElementById("navLinks").classList.toggle("show");
 });
-
 document.querySelectorAll("#navLinks a").forEach(link => {
   link.addEventListener("click", () => {
     document.getElementById("navLinks").classList.remove("show");
   });
 });
-
 document.getElementById("contactForm").addEventListener("submit", event => {
   event.preventDefault();
-
   const name = document.getElementById("contactName").value.trim();
   const email = document.getElementById("contactEmail").value.trim();
   const subject = document.getElementById("contactSubject").value;
   const message = document.getElementById("contactMessage").value.trim();
-
   const whatsappMessage = [
     "Hello Rehcrafted! ♡",
     "",
@@ -293,33 +272,27 @@ document.getElementById("contactForm").addEventListener("submit", event => {
     "",
     message
   ].join("\n");
-
   if (!/^91\d{10}$/.test(WHATSAPP_NUMBER)) {
     showToast("Please configure the shop's WhatsApp number first.");
     return;
   }
-
   window.open(
     `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`,
     "_blank",
     "noopener"
   );
 });
-
 document.getElementById("customWhatsapp").addEventListener("click", event => {
   event.preventDefault();
-
   if (!/^91\d{10}$/.test(WHATSAPP_NUMBER)) {
     showToast("Please configure the shop's WhatsApp number first.");
     return;
   }
-
   window.open(
     `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Rehcrafted! I'd love to discuss a custom creation. ♡")}`,
     "_blank",
     "noopener"
   );
 });
-
 renderProducts();
 renderCart();
