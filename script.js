@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "+91 77384 97338";
+const WHATSAPP_NUMBER = "+917738497338";
 const products = [
   {
     id: 1,
