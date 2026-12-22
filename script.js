@@ -5,7 +5,7 @@ const products = [
     name: "The Blush Lily",
     category: "bouquet",
     price: 899,
-    image: "assets/demo-2.jpg",
+    image: "assets/demo-2.png",
     tag: "CUSTOM FAVOURITE",
     description: "A dreamy arrangement of handmade lilies in soft, romantic shades."
   },
@@ -14,7 +14,7 @@ const products = [
     name: "Pretty in Pink",
     category: "bouquet",
     price: 749,
-    image: "assets/demo-3.jpg",
+    image: "assets/demo-1.jpg",
     tag: "HANDMADE WITH LOVE",
     description: "A little bundle of pink blooms for someone special."
   },
@@ -41,7 +41,7 @@ const products = [
     name: "Petal Party",
     category: "bouquet",
     price: 999,
-    image: "assets/demo-2.jpg",
+    image: "assets/demo-3.jpg",
     tag: "BEST FOR GIFTING",
     description: "A colourful arrangement made for happy occasions."
   },
@@ -50,7 +50,7 @@ const products = [
     name: "Little Love Charm",
     category: "gifts",
     price: 199,
-    image: "assets/demo-3.jpg",
+    image: "assets/demo-1.jpg",
     tag: "A TINY SURPRISE",
     description: "A sweet handmade keepsake for your favourite person."
   }
